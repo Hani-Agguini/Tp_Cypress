@@ -5,14 +5,13 @@ import { faker } from "@faker-js/faker";
 
 describe("Gestion de l'inscription client", () => {
 
-
   beforeEach(() => {
     cy.fixture("user").as("userData");
     cy.visit("https://automationexercise.com/")
     HomePage.click_Login()
   });
 
-  it("INS-001 @smoke @regression - créer un compte avec des informations valides", function () {
+  it("INS-001- créer un compte avec des informations valides", { tags: ['@smoke','@regression']  }, function () {
 
     cy.url().should("include",'/login')
     const uniqueEmail = `qa.${Date.now()}@example.com`;
@@ -35,11 +34,9 @@ describe("Gestion de l'inscription client", () => {
     HomePage.shouldBeLoggedInAs(this.userData.newUser.name)
 
     HomePage.deleteAccount()
-
 });
 
-
-  it("INS-002 @regression - refuser une adresse e-mail déjà utilisée", function () {
+  it("INS-002- refuser une adresse e-mail déjà utilisée", { tags: '@regression' }, function () {
     
     cy.url().should("include",'/login')
 
@@ -50,7 +47,7 @@ describe("Gestion de l'inscription client", () => {
     SignupPage.emailalreadyexists().should('be.visible');
   });
 
-  it("INS-003 @smoke @regression - empêcher l'envoi d'une adresse e-mail au format invalide", function () {
+  it("INS-003- empêcher l'envoi d'une adresse e-mail au format invalide", { tags: ['@smoke'] }, function () {
     cy.url().should("include",'/login')
 
     SignupPage.setNameEmail(
@@ -67,4 +64,5 @@ describe("Gestion de l'inscription client", () => {
       expect($input[0].checkValidity()).to.eq(false);
     });
   });
+
 });

@@ -3,6 +3,10 @@ import "@cypress/grep";
 import "./commands";
 import "allure-cypress"
 
+const { register: registerCypressGrep } = require('@cypress/grep')
+
+registerCypressGrep() 
+
 beforeEach(() => {
   cy.clearCookies();
   cy.clearLocalStorage();

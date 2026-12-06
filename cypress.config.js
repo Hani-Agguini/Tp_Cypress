@@ -1,13 +1,14 @@
 const { defineConfig } = require("cypress");
-const grep = require("@cypress/grep/src/plugin");
+const { plugin: cypressGrepPlugin } = require("@cypress/grep/plugin");
 const allureWriter = require("@shelex/cypress-allure-plugin/writer");
-const { allureCypress } = require("allure-cypress/reporter")
+const { allureCypress } = require("allure-cypress/reporter");
 
 module.exports = defineConfig({
   e2e: {
     baseUrl: "https://automationexercise.com",
     specPattern: "cypress/e2e/**/*.cy.js",
     supportFile: "cypress/support/e2e.js",
+
     video: true,
     screenshotOnRunFailure: true,
     defaultCommandTimeout: 10000,
@@ -16,12 +17,18 @@ module.exports = defineConfig({
     viewportHeight: 768,
 
     setupNodeEvents(on, config) {
+      // Grep : filtrer les tests par tags
+      cypressGrepPlugin(config);
+
+      // Mochawesome
       require("cypress-mochawesome-reporter/plugin")(on);
-      grep(config);
+
+      // Allure
       allureWriter(on, config);
       allureCypress(on, config, {
         resultsDir: "./allure-results",
-      })
+      });
+
       return config;
     },
 
@@ -33,11 +40,11 @@ module.exports = defineConfig({
       json: true,
       charts: true,
       embeddedScreenshots: true,
-      inlineAssets: true
-    }
+      inlineAssets: true,
+    },
   },
 
   env: {
-    allure: true
-  }
+    allure: true,
+  },
 });
