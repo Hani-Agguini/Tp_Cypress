@@ -1,0 +1,146 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 3,
+    "passes": 3,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-12-06T16:15:02.752Z",
+    "end": "2026-12-06T16:15:29.516Z",
+    "duration": 26764,
+    "testsRegistered": 3,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "62aa3f8c-cc1c-4372-b191-8a21a336cf1f",
+      "title": "",
+      "fullFile": "cypress\\e2e\\inscription.cy.js",
+      "file": "cypress\\e2e\\inscription.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "9c0b864f-03a8-4084-9a1d-4bbe6d6d0e38",
+          "title": "Gestion de l'inscription client",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "INS-001 @smoke @regression - créer un compte avec des informations valides",
+              "fullTitle": "Gestion de l'inscription client INS-001 @smoke @regression - créer un compte avec des informations valides",
+              "timedOut": null,
+              "duration": 16121,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.url().should(\"include\", '/login');\nconst uniqueEmail = `qa.${Date.now()}@example.com`;\n// const uniqueEmail = `hani@example.com`;\n_SignupPage.default.setNameEmail(this.userData.newUser.name, uniqueEmail);\n_SignupPage.default.clickSubmitSignup();\n_InformationPage.default.fillAccountInformation(this.userData.newUser, uniqueEmail);\n_InformationPage.default.verifAccountCreated();\ncy.url().should(\"include\", '/account_created');\n_InformationPage.default.clickcontunieButton();\n_HomePage.default.shouldBeLoggedInAs(this.userData.newUser.name);\n_HomePage.default.deleteAccount();",
+              "err": {},
+              "uuid": "2b6fd4f3-2b17-4977-907d-25180012e363",
+              "parentUUID": "9c0b864f-03a8-4084-9a1d-4bbe6d6d0e38",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "INS-002 @regression - refuser une adresse e-mail déjà utilisée",
+              "fullTitle": "Gestion de l'inscription client INS-002 @regression - refuser une adresse e-mail déjà utilisée",
+              "timedOut": null,
+              "duration": 5968,
+              "state": "passed",
+              "speed": "medium",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.url().should(\"include\", '/login');\n_SignupPage.default.setNameEmail(this.userData.existingUser.name, this.userData.existingUser.email);\n_SignupPage.default.clickSubmitSignup();\n_SignupPage.default.emailalreadyexists().should('be.visible');",
+              "err": {},
+              "uuid": "d7fc7209-2954-4be8-b72e-f1fd2c316d81",
+              "parentUUID": "9c0b864f-03a8-4084-9a1d-4bbe6d6d0e38",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "INS-003 @smoke @regression - empêcher l'envoi d'une adresse e-mail au format invalide",
+              "fullTitle": "Gestion de l'inscription client INS-003 @smoke @regression - empêcher l'envoi d'une adresse e-mail au format invalide",
+              "timedOut": null,
+              "duration": 4239,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.url().should(\"include\", '/login');\n_SignupPage.default.setNameEmail(this.userData.existingUser.name, \"adresse-invalide\");\n_SignupPage.default.elements.email().then($input => {\n  expect($input[0].checkValidity()).to.eq(false);\n});\n_SignupPage.default.clickSubmitSignup();\n_SignupPage.default.elements.email().then($input => {\n  expect($input[0].checkValidity()).to.eq(false);\n});",
+              "err": {},
+              "uuid": "efe7a6af-1dd7-444c-b6ea-54d46643a618",
+              "parentUUID": "9c0b864f-03a8-4084-9a1d-4bbe6d6d0e38",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "2b6fd4f3-2b17-4977-907d-25180012e363",
+            "d7fc7209-2954-4be8-b72e-f1fd2c316d81",
+            "efe7a6af-1dd7-444c-b6ea-54d46643a618"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 26328,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.0.1"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress\\reports\\mochawesome\\.jsons",
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "charts": true,
+        "embeddedScreenshots": true,
+        "inlineAssets": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

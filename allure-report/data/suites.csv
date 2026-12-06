@@ -1,0 +1,7 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","5968","INS-002 @regression - refuser une adresse e-mail déjà utilisée","Gestion de l'inscription client","2026-12-06","passed","2026-12-06","","","",""
+"","4242","INS-003 @smoke @regression - empêcher l'envoi d'une adresse e-mail au format invalide","","2026-12-06","passed","2026-12-06","","Gestion de l'inscription client","",""
+"","16121","INS-001 @smoke @regression - créer un compte avec des informations valides","Gestion de l'inscription client","2026-12-06","passed","2026-12-06","","","",""
+"","5974","INS-002 @regression - refuser une adresse e-mail déjà utilisée","","2026-12-06","passed","2026-12-06","","Gestion de l'inscription client","",""
+"","4239","INS-003 @smoke @regression - empêcher l'envoi d'une adresse e-mail au format invalide","Gestion de l'inscription client","2026-12-06","passed","2026-12-06","","","",""
+"","16091","INS-001 @smoke @regression - créer un compte avec des informations valides","","2026-12-06","passed","2026-12-06","","Gestion de l'inscription client","",""

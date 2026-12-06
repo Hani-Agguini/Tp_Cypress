@@ -1,0 +1,23 @@
+{
+  "newUser": {
+    "name": "HANI",
+    "password": "HANI2026!",
+    "title": "Mr",
+    "birthDay": "12",
+    "birthMonth": "May",
+    "birthYear": "2000",
+    "firstName": "Cypress",
+    "lastName": "QA",
+    "company": "Alger",
+    "address": "10 rue d'alger",
+    "country": "India",
+    "state": "ALger",
+    "city": "Alger",
+    "zipCode": "213",
+    "mobile": "0612345678"
+  },
+  "existingUser": {
+    "name": "Compte déjà inscrit",
+    "email": "hani@example.com"
+  }
+}
