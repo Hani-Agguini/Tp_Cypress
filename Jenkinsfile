@@ -14,36 +14,41 @@ pipeline{
                     steps{
                         sh 'npm ci'
                     }
+                    steps{
+                        sh 'npm install --save-dev allure-commandline'
+                    }
                 }
 
-                stage('clean allure results'){
-                    
-                    steps{
+                stage('clean allure results') {
+                    steps {
                         sh '''
-                            echo "Suppression du cache Allure..."
+                            echo "Suppression des anciens résultats Allure..."
                             rm -rf allure-results
                             mkdir -p allure-results
-                            echo "Dossier allure-results nettoyé avec succès"
+                            rm -rf allure-report
                         '''
                     }
                 }
-        
-                stage('run user test'){
-                    steps{  
-                        script{
-     
-                            sh"npx cypress run"
-                                
-                        }
-                        script{
-     
-                            sh"allure generate allure-results --clean "
-                                
-                        }
+
+                stage('run user test') {
+                    steps {
+                        sh 'npx cypress run'
                     }
+                }
+
+                stage('generate allure report') {
+                    steps {
+                        sh 'npx allure generate allure-results --clean -o allure-report'
+                    }
+                }
+            }
+
+            post {
+                always {
+                    archiveArtifacts artifacts: 'allure-report/**, cypress/reports/**, cypress/videos/**, cypress/screenshots/**',
+                                     allowEmptyArchive: true
                 }
             }
         }
     }
-
 }
