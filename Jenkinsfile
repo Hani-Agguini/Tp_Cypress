@@ -11,10 +11,8 @@ pipeline{
             }
             stages{
                 stage('install deps'){
-                    steps{
+                    steps {
                         sh 'npm ci'
-                    }
-                    steps{
                         sh 'npm install --save-dev allure-commandline'
                     }
                 }
