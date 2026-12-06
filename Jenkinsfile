@@ -16,17 +16,17 @@ pipeline{
                     }
                 }
 
-                // stage('clean allure results'){
+                stage('clean allure results'){
                     
-                //     steps{
-                //         sh '''
-                //             echo "Suppression du cache Allure..."
-                //             rm -rf allure-results
-                //             mkdir -p allure-results
-                //             echo "Dossier allure-results nettoyé avec succès"
-                //         '''
-                //     }
-                // }
+                    steps{
+                        sh '''
+                            echo "Suppression du cache Allure..."
+                            rm -rf allure-results
+                            mkdir -p allure-results
+                            echo "Dossier allure-results nettoyé avec succès"
+                        '''
+                    }
+                }
         
                 stage('run user test'){
                     steps{  
