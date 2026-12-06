@@ -28,6 +28,16 @@ pipeline{
                     }
                 }
 
+                stage('install Java') {
+                    steps {
+                        sh '''
+                        apt-get update
+                        apt-get install -y default-jre-headless
+                        java -version
+                        '''
+                    }
+                }
+
                 stage('run user test') {
                     steps {
                         sh 'npx cypress run'
@@ -36,7 +46,14 @@ pipeline{
 
                 stage('generate allure report') {
                     steps {
-                        sh 'npx allure generate allure-results --clean -o allure-report'
+                        sh '''
+                        export JAVA_HOME=$(dirname $(dirname $(readlink -f $(which java))))
+                        export PATH=$JAVA_HOME/bin:$PATH
+
+                                java -version
+
+                                npx allure generate allure-results --clean -o allure-report
+                            '''
                     }
                 }
             }
