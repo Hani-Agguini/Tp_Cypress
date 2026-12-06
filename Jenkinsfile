@@ -35,6 +35,11 @@ pipeline{
                             sh"npx cypress run"
                                 
                         }
+                        script{
+     
+                            sh"allure generate allure-results --clean "
+                                
+                        }
                     }
                 }
             }
