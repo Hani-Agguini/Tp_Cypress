@@ -65,12 +65,13 @@ pipeline{
                 always {
                     archiveArtifacts artifacts: 'allure-report/**, cypress/reports/**, cypress/videos/**, cypress/screenshots/**',
                                      allowEmptyArchive: true
-                    allure([
-                        includeProperties: false,
-                        jdk: '',
-                        results: [[path: 'allure-results']],
-                        reportBuildPolicy: 'ALWAYS',
-                        commandline: 'allure'
+                    publishHTML(target: [
+                        reportDir: 'allure-report',
+                        reportFiles: 'index.html',
+                        reportName: 'Allure Report',
+                        keepAll: true,
+                        alwaysLinkToLastBuild: true,
+                        allowMissing: false
                     ])
                 }
             }
