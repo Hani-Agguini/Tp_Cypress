@@ -31,9 +31,11 @@ pipeline{
                 stage('install Java') {
                     steps {
                         sh '''
-                        apt-get update
-                        apt-get install -y default-jre-headless
-                        java -version
+                            apt-get update
+                            apt-get install -y default-jre-headless libatomic1
+
+                            java -version
+                            ldconfig -p | grep libatomic
                         '''
                     }
                 }
