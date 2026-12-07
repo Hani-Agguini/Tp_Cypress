@@ -65,7 +65,11 @@ pipeline{
                 always {
                     archiveArtifacts artifacts: 'allure-report/**, cypress/reports/**, cypress/videos/**, cypress/screenshots/**',
                                      allowEmptyArchive: true
-                    allure includeProperties: false, results: [[path: 'allure-results']]
+                    allure(
+                        commandline: 'Allure2',
+                        includeProperties: false,
+                        results: [[path: 'allure-results']]
+                    )
                 }
             }
         }
